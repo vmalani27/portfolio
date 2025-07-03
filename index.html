@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vansh Malani - portfolio</title>
+    <link href="https://fonts.googleapis.com/css?family=Raleway:400,700|Roboto:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/stylesheet.css">
+</head>
+<body>
+    <div class="header-container" style="background: #fff; box-shadow: 0 1px 4px rgba(124,92,59,0.06); border-bottom: 1px solid #ede3d2;">
+        <div class="navbar">
+            <button class="hamburger" aria-label="Open navigation" onclick="openSidebar()">&#9776;</button>
+            <div class="brand">vansh malani <span>- portfolio</span></div>
+            <span class="spacer"></span>
+            <nav>
+                <a href="#whoami">About</a>
+                <a href="#work">My Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <nav>
+            <a href="#whoami" onclick="closeSidebar()">About</a>
+            <a href="#work" onclick="closeSidebar()">My Work</a>
+            <a href="#experience" onclick="closeSidebar()">Experience</a>
+            <a href="#contact" onclick="closeSidebar()">Contact</a>
+        </nav>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <section class="hero-section">
+        <img src="banner.png" alt="Banner" class="hero-banner-img" />
+        <div class="hero-content">
+            <h1 class="slogan">Commanding the mic with clarity,<br>confidence, and contagious energy.</h1>
+            <div class="hero-feature-row">
+                <div class="hero-feature">
+                    <a href="#whoami" class="main-btn" data-label="Who am I?"><b>Who am I?</b></a>
+                </div>
+                <div class="hero-feature">
+                    <a href="#work" class="main-btn" data-label="See My Work"><b>My Work</b></a>
+                </div>
+                <div class="hero-feature">
+                    <a href="#experience" class="main-btn" data-label="My Journey"><b>Experience</b></a>
+                </div>
+                <div class="hero-feature">
+                    <a href="#contact" class="main-btn" data-label="Let's Connect"><b>Contact</b></a>
+                </div>
+            </div>
+        </div>
+        <svg class="hero-deco" width="180" height="120" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="140" cy="100" rx="40" ry="20" fill="#A66F5B" fill-opacity="0.08"/>
+        </svg>
+    </section>
+    <section class="whoami-section">
+      <div class="whoami-container">
+        <div class="whoami-banner-placeholder">
+          <img src="6.jpg" alt="Vansh" class="whoami-banner-img-circle" />
+          <div class="whoami-banner-title">Who am I?</div>
+        </div>
+        <div class="whoami-content">
+          <div class="whoami-slogan">I'm Vansh Malani</div>
+          <div class="whoami-subtitle">A tech wizard, leader, and public speaker.</div>
+          <div class="qualities-row">
+            <div class="quality-card">
+              <img src="tech_wizard.jpg" alt="Tech Wizard" class="quality-img" />
+              <div class="quality-card-body">
+                <div class="quality-title">Tech Wizard</div>
+                <div class="quality-desc">Innovator. Problem Solver. Code Crafter.</div>
+              </div>
+            </div>
+            <div class="quality-card">
+              <img src="leader.jpg" alt="Leader" class="quality-img" />
+              <div class="quality-card-body">
+                <div class="quality-title">Leader</div>
+                <div class="quality-desc">Vision. Action. Inspiration.</div>
+              </div>
+            </div>
+            <div class="quality-card">
+              <img src="public_speaker.jpg" alt="Public Speaker" class="quality-img" />
+              <div class="quality-card-body">
+                <div class="quality-title">Public Speaker</div>
+                <div class="quality-desc">Engaging. Persuasive. Memorable.</div>
+              </div>
+            </div>
+          </div>
+          <div class="whoami-summary">
+            <span class="highlight">I bring energy, clarity, and creativity to every room and every project.</span><br><br>
+            I thrive where logic meets expression.<br>
+            I lead teams, build solutions, and inspire audiences.<br><br>
+            <span class="highlight">Every word and every line of code is a chance to make an impact.</span>
+          </div>
+          <svg class="whoami-deco" width="180" height="120" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="100" rx="40" ry="20" fill="#A66F5B" fill-opacity="0.08"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <script>
+      function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('sidebarOverlay').style.display = 'block';
+      }
+      function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').style.display = 'none';
+      }
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = [
+        { id: 'whoami', btn: document.querySelector('a[href="#whoami"]') },
+        { id: 'work', btn: document.querySelector('a[href="#work"]') },
+        { id: 'experience', btn: document.querySelector('a[href="#experience"]') },
+        { id: 'contact', btn: document.querySelector('a[href="#contact"]') }
+      ];
+
+      function onScroll() {
+        let scrollPos = window.scrollY || window.pageYOffset;
+        let found = false;
+        for (let i = sections.length - 1; i >= 0; i--) {
+          const section = document.getElementById(sections[i].id);
+          if (section && scrollPos + 100 >= section.offsetTop) {
+            sections.forEach(s => s.btn && s.btn.classList.remove('active'));
+            if (sections[i].btn) sections[i].btn.classList.add('active');
+            found = true;
+            break;
+          }
+        }
+        if (!found) sections.forEach(s => s.btn && s.btn.classList.remove('active'));
+      }
+
+      window.addEventListener('scroll', onScroll);
+      onScroll();
+    });
+    </script>
+    <script>
+    document.querySelectorAll('.hero-feature-row .main-btn').forEach(btn => {
+      const original = btn.innerHTML;
+      const label = btn.getAttribute('data-label');
+      btn.addEventListener('mouseenter', () => { btn.innerHTML = `<b>${label}</b>`; });
+      btn.addEventListener('mouseleave', () => { btn.innerHTML = original; });
+    });
+    </script>
+</body>
+</html>
