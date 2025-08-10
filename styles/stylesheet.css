@@ -1545,9 +1545,63 @@ body.theme-navy-mirage {
 
 /* If you still see a gap, the body padding for the fixed navbar can be trimmed slightly */
 @media (min-width: 701px) {
-  body { padding-top: 60px; } /* was 64px; adjust to your actual navbar height */
+  body { padding-top: 20px; } /* was 64px; adjust to your actual navbar height */
 }
 @media (max-width: 700px) {
   .main-container { padding-top: 0; }
   .main-container > .hero-section { margin-top: 0; }
+}
+
+/* Put decorative shapes behind content and out of flow */
+.bg-decor {
+  position: fixed;           /* behind everything */
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.bg-decor .bg-shape,
+.bg-decor .dots {            /* make all shapes absolute */
+  position: absolute;
+}
+
+/* Use a single navbar height variable across breakpoints */
+:root { --nav-h: 64px; }
+@media (max-width:700px) { :root { --nav-h: 56px; } }
+
+/* Keep body padding equal to the fixed navbar height */
+body { padding-top: var(--nav-h) !important; }
+.navbar { min-height: var(--nav-h); }
+
+/* Ensure the hero starts immediately after the navbar */
+.main-container { margin-top: 0 !important; padding-top: 0 !important; }
+.main-container > .hero-section { margin-top: 0 !important; }
+
+/* Who am I (qualities) — navy theme text fixes */
+.theme-navy-mirage .about-section .quality-title,
+.theme-navy-mirage .whoami-section .quality-title {
+  color: #e8f1ff;            /* primary light text */
+  text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+}
+
+.theme-navy-mirage .about-section .quality-desc,
+.theme-navy-mirage .whoami-section .quality-desc {
+  color: var(--muted);        /* subtle subtitle */
+}
+
+/* Optional: slogan/subtitle in Who am I */
+.theme-navy-mirage .whoami-slogan { color: #cfe6ff; }
+.theme-navy-mirage .whoami-subtitle { color: var(--muted); }
+
+/* Optional: quality cards match navy panels */
+.theme-navy-mirage .quality-card,
+.theme-navy-mirage .quality-card-body {
+  background: linear-gradient(160deg, var(--panel) 0%, var(--panel-3) 100%);
+  border: 1px solid #173c59;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.30);
+}
+
+.theme-navy-mirage .quality-card .quality-img {
+  background: radial-gradient(120% 140% at 10% -10%, rgba(122,186,255,0.08), transparent 50%),
+              var(--panel-2);
 }
