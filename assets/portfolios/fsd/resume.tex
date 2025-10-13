@@ -1,0 +1,171 @@
+\documentclass[10pt, letterpaper]{article}
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm
+]{geometry}
+\usepackage{titlesec,tabularx,array,xcolor,enumitem,fontawesome5,tfrupee,amsmath,hyperref,eso-pic,calc,bookmark,lastpage,changepage,paracol,ifthen,needspace,iftex}
+
+\definecolor{primaryColor}{RGB}{0,79,144}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Vansh Malani — Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[topsep=0.10 cm, parsep=0.10 cm, partopsep=0pt, itemsep=0pt, leftmargin=0.4 cm + 10pt]
+}{
+    \end{itemize}
+}
+\newenvironment{onecolentry}{\begin{adjustwidth}{0.2 cm}{0.2 cm}}{\end{adjustwidth}}
+\newenvironment{twocolentry}[2][]{%
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{%
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+\newenvironment{header}{\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}}{\par\kern\topsep}
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(\LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},\LenToUnit{\paperheight-1.0 cm}){%
+        \vtop{{\null}\makebox[0pt][c]{\small\color{gray}\textit{Last updated in October 2025}}}}%
+  }%
+}
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+\placelastupdatedtext
+
+% === Header ===
+\begin{header}
+    \textbf{\fontsize{24 pt}{24 pt}\selectfont Vansh Malani}
+    \vspace{0.3 cm}
+    \normalsize
+    \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Anand, Gujarat}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{mailto:vanshmalani27@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}vanshmalani27@gmail.com}}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/vanshmalani275/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}vmalani27}}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{https://github.com/vmalani27}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}vmalani27}}%
+    \kern 0.25 cm%
+    \mbox{{\color{black}\footnotesize\faPhone}\hspace*{0.13cm}+91 9023046891}%
+\end{header}
+
+\vspace{0.2 cm}
+
+% === Summary ===
+\section{Summary}
+\begin{onecolentry}
+Full-stack developer specializing in mobile and web applications with a focus on Flutter-based cross-platform apps. Experienced in building scalable, user-centric solutions with clean architecture, integrating REST APIs, backend services, and cloud-based databases. Skilled at combining frontend interactivity with backend functionality to deliver end-to-end product experiences, with hands-on expertise in Flask, Node.js, Firebase, and containerized deployments. Passionate about creating efficient, maintainable, and production-ready applications that solve real-world problems.\end{onecolentry}
+
+\vspace{0.2 cm}
+
+% === Projects ===
+\section{Projects}
+
+\begin{twocolentry}{\textit{\href{https://github.com/vmalani27/semester-group-project}{project code}}}
+\textbf{Uni-Dash}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+    \item Unified notification platform integrating Gmail and Google Classroom APIs.
+    \item Developed backend services with Flask for email retrieval and REST APIs.
+    \item Tools: Python, Flutter SDK, Flask, Firebase.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{twocolentry}{\textit{\href{https://github.com/vmalani27/Ledgerly}{project code}}}
+\textbf{Ledgerly – Blockchain Payments}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+    \item Built full-stack middleware in Node.js connecting Flutter front-end to Ethereum test network.
+    \item Implemented secure transaction processing, batch payments, and user wallet mapping.
+    \item Tools: Node.js, Flutter, PHP, Ganache, MySQL, REST APIs.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{twocolentry}{\textit{coming soon}}
+\textbf{99 Acres Property Scraper}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+    \item Automated web scraper for real-estate listings with dashboard visualization.
+    \item Selenium anti-bot handling, CSV persistence, and Flask-based monitoring.
+    \item Tools: Python, Flask, BeautifulSoup, Selenium, JS/HTML/CSS.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.3 cm}
+
+% === Technical Skills ===
+\section{Technical Skills}
+\begin{onecolentry}
+\textbf{Frontend:} Flutter SDK, HTML, CSS, JavaScript, Bootstrap\\
+\textbf{Backend:} Flask, Node.js, PHP, REST APIs, JWT, Docker\\
+\textbf{Database:} MySQL, Firebase, SQLite\\
+\textbf{Cloud \& Tools:} Google Cloud, Git, Linux, Pandas, NumPy
+\end{onecolentry}
+
+\vspace{0.3 cm}
+
+% === Education ===
+\section{Education}
+\begin{twocolentry}{\textit{2023 – 2027}}
+\textbf{Charotar University of Science and Technology (CHARUSAT)}\\
+\textit{Bachelor of Technology in Computer Science and Engineering}
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item Currently in Fifth Semester.
+    \item \textbf{First Year:} 8.52 CGPA \quad \textbf{Second Year:} 8.44 CGPA
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.3 cm}
+
+% === Achievements ===
+\section{Achievements}
+\begin{onecolentry}
+\textbf{SSIP Grant 2024:} Received \rupee30,000 for the “Physical Password Manager” project.\\[4pt]
+\textbf{Robofest 4.0 Proof of Concept Round:} Shortlisted and awarded \rupee50,000 under “Underwater Submarine” category.\\[4pt]
+\textbf{Zoltan’s FLOPs GPU Mini-Grant:} Received \$80 GPU credits for the “Skin-lesion CNN” project on dermoscopic image classification.
+\end{onecolentry}
+
+\end{document}

@@ -1,0 +1,173 @@
+\documentclass[10pt, letterpaper]{article}
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm
+]{geometry}
+\usepackage{titlesec,tabularx,array,xcolor,enumitem,fontawesome5,tfrupee,amsmath,hyperref,eso-pic,calc,bookmark,lastpage,changepage,paracol,ifthen,needspace,iftex}
+
+\definecolor{primaryColor}{RGB}{0,79,144}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Vansh Malani — Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[topsep=0.10 cm, parsep=0.10 cm, partopsep=0pt, itemsep=0pt, leftmargin=0.4 cm + 10pt]
+}{
+    \end{itemize}
+}
+\newenvironment{onecolentry}{\begin{adjustwidth}{0.2 cm}{0.2 cm}}{\end{adjustwidth}}
+\newenvironment{twocolentry}[2][]{%
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{%
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+\newenvironment{header}{\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}}{\par\kern\topsep}
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(\LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},\LenToUnit{\paperheight-1.0 cm}){%
+        \vtop{{\null}\makebox[0pt][c]{\small\color{gray}\textit{Last updated in October 2025}}}}%
+  }%
+}
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+\placelastupdatedtext
+
+% === Header ===
+\begin{header}
+    \textbf{\fontsize{24 pt}{24 pt}\selectfont Vansh Malani}
+    \vspace{0.3 cm}
+    \normalsize
+    \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Anand, Gujarat}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{mailto:vanshmalani27@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}vanshmalani27@gmail.com}}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/vanshmalani275/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}vmalani27}}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{https://github.com/vmalani27}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}vmalani27}}%
+    \kern 0.25 cm%
+    \mbox{{\color{black}\footnotesize\faPhone}\hspace*{0.13cm}+91 9023046891}%
+\end{header}
+
+\vspace{0.2 cm}
+
+% === Summary ===
+\section{Summary}
+\begin{onecolentry}
+Machine Learning enthusiast skilled in building and deploying models for image classification, predictive analytics, and automation. Proficient in Python, TensorFlow, Scikit-learn, and Flask, with experience in data preprocessing, model tuning, and integrating ML with real-world applications.
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+% === Projects ===
+\section{Projects}
+
+\begin{twocolentry}{\textit{research project}}
+\textbf{Onco Vision – Skin Cancer Classifier}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+    \item Built a CNN-based web application for skin lesion classification using dermoscopic images.
+    \item Enabled users to upload images, track records, and access precautionary advice.
+    \item Tools: Python, TensorFlow, Flask, OpenCV, Pandas.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{twocolentry}{ \href{https://github.com/vmalani27/semester-group-project/tree/main/machine\%20learning\%20algo}{[Currently refining]}}
+\textbf{Spam and Priority Email Classifier}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item Developed a university-level Gmail inbox classifier using TF-IDF vectorization and an ensemble of SVM, KNN, and Random Forest models.  
+\item Trained on a small but domain-specific dataset with recurring messages, achieving consistently high accuracy across spam, priority, and secondary categories.  
+\item Tools: Python, Scikit-learn, Flask, Pandas, Gmail API.  
+
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{twocolentry}{\textit{research project}}
+\textbf{Banana Chip Defect Detection – Image Classification}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+    \item Classified banana chips into perfect, raw, and overcooked using ML algorithms.
+    \item Used KNN, SVM, and Random Forest achieving 87.2\%, 92.3\%, and 95.2\% accuracy respectively.
+    \item Random Forest achieved the best performance, ensuring robust quality control for snack production.
+    \item Tools: Python, Scikit-learn, OpenCV, NumPy, Matplotlib.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.3 cm}
+
+% === Technical Skills ===
+\section{Technical Skills}
+\begin{onecolentry}
+\textbf{Languages \& Frameworks:} Python, TensorFlow, PyTorch, Scikit-learn, Pandas, NumPy, Flask\\
+\textbf{ML Techniques:} Supervised \& Unsupervised Learning, CNNs, SVM, Random Forest, Model Evaluation\\
+\textbf{Tools \& Platforms:} Git, Docker, Google Colab, Jupyter Notebook, Firebase, Linux
+\end{onecolentry}
+
+\vspace{0.3 cm}
+
+% === Education ===
+\section{Education}
+\begin{twocolentry}{\textit{2023 – 2027}}
+\textbf{Charotar University of Science and Technology (CHARUSAT)}\\
+\textit{Bachelor of Technology in Computer Science and Engineering}
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item Currently in Fifth Semester.
+    \item \textbf{First Year:} 8.52 CGPA \quad \textbf{Second Year:} 8.44 CGPA
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.3 cm}
+
+% === Achievements ===
+\section{Achievements}
+\begin{onecolentry}
+\textbf{Zoltan’s FLOPs GPU Mini-Grant:} Received \$80 GPU credits for the “Skin-lesion CNN” project.\\[4pt]
+\textbf{SSIP Grant 2024:} Received \rupee30,000 for the “Physical Password Manager” project.\\[4pt]
+\textbf{Robofest 4.0 Proof of Concept Round:} Shortlisted and awarded \rupee50,000 under “Underwater Submarine” category.
+\end{onecolentry}
+
+\end{document}
