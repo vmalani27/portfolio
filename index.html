@@ -4,54 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vansh Malani - portfolio</title>
-    <link href="https://fonts.googleapis.com/css?family=Raleway:400,700|Roboto:400,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Cinzel:700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/stylesheet.css">
     <style>
      
     </style>
 </head>
 <body class="theme-navy-mirage">
-    <div class="bg-decor" aria-hidden="true">
+    <!-- <div class="bg-decor" aria-hidden="true">
       <div class="bg-shape dots" style="transform: translate3d(0,0,0);"></div>
       <div class="bg-shape orb-teal" id="orb1" style="width:420px;height:420px; left:-120px; top:140px;"></div>
       <div class="bg-shape ring-teal" id="ring1" style="width:520px;height:520px; right:-160px; top:440px;"></div>
       <div class="bg-shape orb-mint" id="orb2" style="width:360px;height:360px; right:8%; top:980px;"></div>
       <div class="bg-shape orb-navy" id="orb3" style="width:560px;height:560px; left:-220px; top:1600px;"></div>
       <div class="bg-shape ring-mint" id="ring2" style="width:460px;height:460px; left:65%; top:2200px;"></div>
-    </div>
+    </div> -->
     <div class="header-container">
         <div class="navbar">
-            <button class="hamburger" aria-label="Open navigation" onclick="openSidebar()">&#9776;</button>
+            <button class="hamburger" aria-label="Toggle navigation" onclick="toggleSidebar()">&#9776;</button>
             <div class="brand">Vansh Malani's Portfolio</div>
             <span class="spacer"></span>
             <nav>
                 <a href="#whoami">About</a>
-                <a href="#resume">Resume</a>
-                <a href="#work">My Work</a>
-                <a href="#experience">Experience</a>
+                <a href="resume.html">Resume</a>
+                <a href="#work">Events</a>
                 <a href="#contact">Contact</a>
             </nav>
         </div>
     </div>
     <div class="sidebar" id="sidebar">
+        <button class="sidebar-close" aria-label="Close navigation" onclick="closeSidebar()">&times;</button>
         <nav>
             <a href="#whoami" onclick="closeSidebar()">About</a>
-            <a href="#work" onclick="closeSidebar()">My Work</a>
-            <a href="#experience" onclick="closeSidebar()">Experience</a>
+            <a href="resume.html" onclick="closeSidebar()">Resume</a>
+            <a href="#work" onclick="closeSidebar()">Events</a>
             <a href="#contact" onclick="closeSidebar()">Contact</a>
         </nav>
     </div>
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
     <div class="main-container">
-      <section class="hero-section">
+      <section class="hero-section" id="hero">
         <img src="assets/web-elements/banner.png" alt="Banner" class="hero-banner-img" />
         <h1 class="hero-title">I'm Vansh Malani</h1>
         <p class="hero-tagline">Commanding the mic with clarity, confidence, and contagious energy.</p>
         <div class="hero-actions">
           <a href="#whoami" class="main-btn">Who am I?</a>
-          <a href="#work" class="main-btn">See My Work</a>
-          <a href="#experience" class="main-btn">Experience</a>
+          <a href="resume.html" class="main-btn">Resume</a>
+          <a href="#work" class="main-btn">Events & Speaking</a>
           <a href="#contact" class="main-btn">Contact</a>
         </div>
       </section>
@@ -84,48 +83,9 @@
         </div>
       </section>
 
-      <section class="resume-section" id="resume">
-<section class="resume-section" id="resume">
-  <div class="resume-container">
-    <h2 class="resume-title">Resume</h2>
-    <p class="resume-summary" style="text-align: justify;">
-      Curious, versatile, and constantly learning — I’ve built projects across Full Stack Development, Machine Learning/AI, and IoT/Embedded Systems. Each of these resumes highlights my experience, skills, and achievements in the respective domain. Whether you’re looking to explore my mobile/web applications, ML prototypes, or IoT innovations, you can view or download the PDFs below.
-    </p>
-
-    <div class="qualities-row">
-      <div class="quality">
-        <div class="quality-title">Full Stack Development</div>
-        <div class="quality-desc">Web, Mobile, API, Cloud</div>
-        <div class="quality-buttons">
-          <a href="assets/portfolios/fsd/resume.pdf" class="main-btn" target="_blank" rel="noopener">View PDF</a>
-          <a href="assets/portfolios/fsd/resume.pdf" class="main-btn" download>Download PDF</a>
-        </div>
-      </div>
-
-      <div class="quality">
-        <div class="quality-title">Machine Learning / AI</div>
-        <div class="quality-desc">Data, Models, Intelligence</div>
-        <div class="quality-buttons">
-          <a href="assets/portfolios/ml/resume.pdf" class="main-btn" target="_blank" rel="noopener">View PDF</a>
-          <a href="assets/portfolios/ml/resume.pdf" class="main-btn" download>Download PDF</a>
-        </div>
-      </div>
-
-      <div class="quality">
-        <div class="quality-title">IoT / Embedded Systems</div>
-        <div class="quality-desc">Devices, Automation, Security</div>
-        <div class="quality-buttons">
-          <a href="assets/portfolios/iot/resume.pdf" class="main-btn" target="_blank" rel="noopener">View PDF</a>
-          <a href="assets/portfolios/iot/resume.pdf" class="main-btn" download>Download PDF</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
       <section class="work-section" id="work">
         <div class="work-container">
-          <h2 class="work-title">My Work</h2>
+          <h2 class="work-title">Events & Speaking</h2>
           <div class="work-grid">
             <div class="work-item">
               <div class="work-flip-card">
@@ -175,145 +135,6 @@
         </div>
       </section>
 
-      <section class="experience-section" id="experience">
-        <h2 class="experience-title">Experience</h2>
-        <div class="experience-timeline">
-          <div class="experience-item reveal" style="--reveal-delay:100ms;">
-            <div class="experience-row">
-              <div class="experience-logo-slot">
-                <img class="experience-logo-img" src="assets/experience_section/arthyantra_logo.png" alt="Arthyantra logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
-                <div class="experience-logo-placeholder" aria-hidden="true"></div>
-              </div>
-              <div class="experience-content">
-                <div class="experience-header">
-                  <div class="experience-role">President — Arthyantra</div>
-                  <div class="experience-meta">Jul 2025 – Present · Gujarat, India · Hybrid</div>
-                </div>
-                <div class="experience-desc">
-                  Leading club operations and initiatives. Focus areas: Project Management, Public Speaking, Team Leadership, and HR.
-                </div>
-                <div class="experience-skills">
-                  <span class="skill-chip">Leadership</span>
-                  <span class="skill-chip">Public Speaking</span>
-                  <span class="skill-chip">Project Management</span>
-                  <span class="skill-chip">HR</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="experience-item reveal" style="--reveal-delay:160ms;">
-            <div class="experience-row">
-              <div class="experience-logo-slot">
-                <img class="experience-logo-img" src="assets/experience_section/aws_logo.png" alt="AWS Cloud Club CHARUSAT logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
-                <div class="experience-logo-placeholder" aria-hidden="true"></div>
-              </div>
-              <div class="experience-content">
-                <div class="experience-header">
-                  <div class="experience-role">Content Writer — AWS Cloud Club CHARUSAT</div>
-                  <div class="experience-meta">Jul 2025 – Present · Hybrid</div>
-                </div>
-                <div class="experience-desc">
-                  Crafting clear, engaging stories across cloud, IoT, and emerging tech—translating complexity into insight and curiosity.
-                </div>
-                <div class="experience-skills">
-                  <span class="skill-chip">Writing</span>
-                  <span class="skill-chip">Cloud</span>
-                  <span class="skill-chip">IoT</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="experience-item reveal" style="--reveal-delay:220ms;">
-            <div class="experience-row">
-              <div class="experience-logo-slot">
-                <img class="experience-logo-img" src="assets/experience_section/bvm_logo.png" alt="Birla Vishvakarma Mahavidyalaya logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
-                <div class="experience-logo-placeholder" aria-hidden="true"></div>
-              </div>
-              <div class="experience-content">
-                <div class="experience-header">
-                  <div class="experience-role">Summer Intern (Trainee) — Birla Vishvakarma Mahavidyalaya</div>
-                  <div class="experience-meta">Jun 2025 – Present · Anand, Gujarat, India · Hybrid</div>
-                </div>
-                <div class="experience-desc">
-                  Smart manufacturing internship in machine learning and automation.
-                </div>
-                <div class="experience-skills">
-                  <span class="skill-chip">Smart Manufacturing</span>
-                  <span class="skill-chip">Automation</span>
-                  <span class="skill-chip">APIs</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="experience-item reveal" style="--reveal-delay:260ms;">
-            <div class="experience-row">
-              <div class="experience-logo-slot">
-                <img class="experience-logo-img" src="assets/experience_section/ghcet_logo.png" alt="G H Patel College of Engineering & Technology logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
-                <div class="experience-logo-placeholder" aria-hidden="true"></div>
-              </div>
-              <div class="experience-content">
-                <div class="experience-header">
-                  <div class="experience-role">Research Intern — G H Patel College of Engineering & Technology</div>
-                  <div class="experience-meta">May 2025 – Jun 2025 · Anand, Gujarat, India · Hybrid</div>
-                </div>
-                <div class="experience-desc">
-                  Data scraping and machine learning under mentorship of Dr. Priyang Bhatt.
-                </div>
-                <div class="experience-skills">
-                  <span class="skill-chip">Research</span>
-                  <span class="skill-chip">Data Analysis</span>
-                  <span class="skill-chip">Problem Solving</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="experience-item reveal" style="--reveal-delay:340ms;">
-            <div class="experience-row">
-              <div class="experience-logo-slot">
-                <img class="experience-logo-img" src="assets/experience_section/arthyantra_logo.png" alt="Arthyantra logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
-                <div class="experience-logo-placeholder" aria-hidden="true"></div>
-              </div>
-              <div class="experience-content">
-                <div class="experience-header">
-                  <div class="experience-role">Video Editor — Arthyantra</div>
-                  <div class="experience-meta">Sep 2024 – Mar 2025 · Anand, Gujarat, India · Hybrid</div>
-                </div>
-                <div class="experience-desc">
-                  Produced and edited video content to support club initiatives.
-                </div>
-                <div class="experience-skills">
-                  <span class="skill-chip">Videography</span>
-                  <span class="skill-chip">Editing</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="experience-item reveal" style="--reveal-delay:380ms;">
-            <div class="experience-row">
-              <div class="experience-logo-slot">
-                <img class="experience-logo-img" src="assets/experience_section/cp_logo.png" alt="CP Squad logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
-                <div class="experience-logo-placeholder" aria-hidden="true"></div>
-              </div>
-              <div class="experience-content">
-                <div class="experience-header">
-                  <div class="experience-role">Co Lead — CP Squad</div>
-                  <div class="experience-meta">Apr 2024 – Mar 2025 · Anand, Gujarat, India · Hybrid</div>
-                </div>
-                <div class="experience-desc">
-                  Helped organize department-level coding events and foster a collaborative problem-solving community.
-                </div>
-                <div class="experience-skills">
-                  <span class="skill-chip">Event Ops</span>
-                  <span class="skill-chip">Leadership</span>
-                  <span class="skill-chip">Community</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="contact-section" id="contact">
         <h2 class="contact-title">Contact</h2>
         <div class="contact-grid">
@@ -343,49 +164,27 @@
           </form>
         </div>
       </section>
-
-      <section class="resume-section" id="resume">
-        <div class="resume-container">
-          <h2 class="resume-title">Resume</h2>
-          <p class="resume-summary">
-            Download or view my latest resume for a detailed overview of my experience, skills, and achievements.
-          </p>
-          <div class="resume-actions">
-            <a href="resume.pdf" class="main-btn" target="_blank" rel="noopener">View / Download Resume</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="portfolio-section" id="portfolio">
-        <div class="portfolio-container">
-          <h2 class="portfolio-title">Portfolios</h2>
-          <div class="portfolio-category">
-            <h3>Full Stack Developer</h3>
-            <embed src="assets/portfolios/fsd/resume.pdf" width="600" height="800" type="application/pdf">
-            <a href="assets/portfolios/fsd/resume.pdf" download>Download FSD Resume</a>
-          </div>
-          <div class="portfolio-category">
-            <h3>Machine Learning / AI</h3>
-            <embed src="assets/portfolios/ml/resume.pdf" width="600" height="800" type="application/pdf">
-            <a href="assets/portfolios/ml/resume.pdf" download>Download ML Resume</a>
-          </div>
-          <div class="portfolio-category">
-            <h3>IoT / Embedded Systems</h3>
-            <embed src="assets/portfolios/iot/resume.pdf" width="600" height="800" type="application/pdf">
-            <a href="assets/portfolios/iot/resume.pdf" download>Download IoT Resume</a>
-          </div>
-        </div>
-      </section>
     </div>
     <script>
-      function openSidebar() {
-        document.getElementById('sidebar').classList.add('open');
-        document.getElementById('sidebarOverlay').style.display = 'block';
-        document.body.classList.add('no-scroll');
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const isOpen = sidebar.classList.contains('open');
+        
+        if (isOpen) {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('show');
+          document.body.classList.remove('no-scroll');
+        } else {
+          sidebar.classList.add('open');
+          overlay.classList.add('show');
+          document.body.classList.add('no-scroll');
+        }
       }
+      
       function closeSidebar() {
         document.getElementById('sidebar').classList.remove('open');
-        document.getElementById('sidebarOverlay').style.display = 'none';
+        document.getElementById('sidebarOverlay').classList.remove('show');
         document.body.classList.remove('no-scroll');
       }
     </script>
@@ -536,9 +335,7 @@
   });
 </script>
 <script>
-  window.addEventListener('DOMContentLoaded', function() {
-    alert('This website is under development.\nSome features may not work as expected.');
-  });
+  
 </script>
 <script>
 function toggleReadMore(el) {

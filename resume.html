@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-navy-mirage">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Vansh Malani</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/stylesheet.css">
+</head>
+<body class="theme-navy-mirage">
+    <div class="header-container">
+        <div class="navbar">
+            <button class="hamburger" aria-label="Toggle navigation" onclick="toggleSidebar()">&#9776;</button>
+            <div class="brand">Vansh Malani's Portfolio</div>
+            <span class="spacer"></span>
+            <nav>
+                <a href="index.html#whoami">About</a>
+                <a href="resume.html">Resume</a>
+                <a href="index.html#work">Events</a>
+                <a href="#experience">Experience</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <button class="sidebar-close" aria-label="Close navigation" onclick="closeSidebar()">&times;</button>
+        <nav>
+            <a href="index.html#whoami" onclick="closeSidebar()">About</a>
+            <a href="resume.html" onclick="closeSidebar()">Resume</a>
+            <a href="index.html#work" onclick="closeSidebar()">Events</a>
+            <a href="#experience" onclick="closeSidebar()">Experience</a>
+            <a href="index.html#contact" onclick="closeSidebar()">Contact</a>
+        </nav>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    
+    <div class="main-container">
+      <section class="resume-section" id="resume">
+        <h2 class="resume-title">Resume</h2>
+        <p class="resume-summary" style="text-align: center;">
+          Curious, versatile, and constantly learning — I've built projects across Full Stack Development, Machine Learning/AI, and IoT/Embedded Systems. Each of these resumes highlights my experience, skills, and achievements in the respective domain.
+        </p>
+
+        <div class="experience-timeline">
+          <!-- Full Stack Development Resume Card -->
+          <div class="experience-item">
+            <div class="experience-row">
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">Full Stack Development</div>
+                  <div class="experience-meta">Web, Mobile, API, Cloud</div>
+                </div>
+                <div class="experience-desc">
+                  Specialized in building scalable web and mobile applications using modern frameworks and technologies. Expertise in React, Node.js, Flutter, and cloud deployment. Experience with RESTful APIs, databases, and CI/CD pipelines.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">React</span>
+                  <span class="skill-chip">Node.js</span>
+                  <span class="skill-chip">Flutter</span>
+                  <span class="skill-chip">PostgreSQL</span>
+                  <span class="skill-chip">AWS</span>
+                  <span class="skill-chip">Docker</span>
+                </div>
+                <div class="resume-actions">
+                  <a href="assets/portfolios/fsd/resume.pdf" class="main-btn" target="_blank" rel="noopener">View PDF</a>
+                  <a href="assets/portfolios/fsd/resume.pdf" class="main-btn" download>Download</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Machine Learning / AI Resume Card -->
+          <div class="experience-item">
+            <div class="experience-row">
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">Machine Learning / AI</div>
+                  <div class="experience-meta">Data, Models, Intelligence</div>
+                </div>
+                <div class="experience-desc">
+                  Focused on developing intelligent systems using machine learning and deep learning techniques. Proficient in Python, TensorFlow, PyTorch, and data preprocessing. Experience with NLP, computer vision, and predictive modeling.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Python</span>
+                  <span class="skill-chip">TensorFlow</span>
+                  <span class="skill-chip">PyTorch</span>
+                  <span class="skill-chip">Scikit-learn</span>
+                  <span class="skill-chip">NLP</span>
+                  <span class="skill-chip">Computer Vision</span>
+                </div>
+                <div class="resume-actions">
+                  <a href="assets/portfolios/ml/resume.pdf" class="main-btn" target="_blank" rel="noopener">View PDF</a>
+                  <a href="assets/portfolios/ml/resume.pdf" class="main-btn" download>Download</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- IoT / Embedded Systems Resume Card -->
+          <div class="experience-item">
+            <div class="experience-row">
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">IoT / Embedded Systems</div>
+                  <div class="experience-meta">Devices, Automation, Security</div>
+                </div>
+                <div class="experience-desc">
+                  Specialized in designing and implementing IoT solutions and embedded systems. Expertise in Arduino, Raspberry Pi, ESP32, and sensor integration. Experience with MQTT, wireless protocols, and real-time systems.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Arduino</span>
+                  <span class="skill-chip">Raspberry Pi</span>
+                  <span class="skill-chip">ESP32</span>
+                  <span class="skill-chip">MQTT</span>
+                  <span class="skill-chip">C/C++</span>
+                  <span class="skill-chip">Sensors</span>
+                </div>
+                <div class="resume-actions">
+                  <a href="assets/portfolios/iot/resume.pdf" class="main-btn" target="_blank" rel="noopener">View PDF</a>
+                  <a href="assets/portfolios/iot/resume.pdf" class="main-btn" download>Download</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="experience-section" id="experience">
+        <h2 class="experience-title">Experience</h2>
+        <div class="experience-timeline">
+          <div class="experience-item reveal" style="--reveal-delay:100ms;">
+            <div class="experience-row">
+              <div class="experience-logo-slot">
+                <img class="experience-logo-img" src="assets/experience_section/arthyantra_logo.png" alt="Arthyantra logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                <div class="experience-logo-placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">President — Arthyantra</div>
+                  <div class="experience-meta">Jul 2025 – Present · Gujarat, India · Hybrid</div>
+                </div>
+                <div class="experience-desc">
+                  Leading club operations and initiatives. Focus areas: Project Management, Public Speaking, Team Leadership, and HR.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Leadership</span>
+                  <span class="skill-chip">Public Speaking</span>
+                  <span class="skill-chip">Project Management</span>
+                  <span class="skill-chip">HR</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-item reveal" style="--reveal-delay:160ms;">
+            <div class="experience-row">
+              <div class="experience-logo-slot">
+                <img class="experience-logo-img" src="assets/experience_section/aws_logo.png" alt="AWS Cloud Club CHARUSAT logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                <div class="experience-logo-placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">Content Writer — AWS Cloud Club CHARUSAT</div>
+                  <div class="experience-meta">Jul 2025 – Present · Hybrid</div>
+                </div>
+                <div class="experience-desc">
+                  Crafting clear, engaging stories across cloud, IoT, and emerging tech—translating complexity into insight and curiosity.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Writing</span>
+                  <span class="skill-chip">Cloud</span>
+                  <span class="skill-chip">IoT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-item reveal" style="--reveal-delay:220ms;">
+            <div class="experience-row">
+              <div class="experience-logo-slot">
+                <img class="experience-logo-img" src="assets/experience_section/bvm_logo.png" alt="Birla Vishvakarma Mahavidyalaya logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                <div class="experience-logo-placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">Summer Intern (Trainee) — Birla Vishvakarma Mahavidyalaya</div>
+                  <div class="experience-meta">Jun 2025 – Present · Anand, Gujarat, India · Hybrid</div>
+                </div>
+                <div class="experience-desc">
+                  Smart manufacturing internship in machine learning and automation.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Smart Manufacturing</span>
+                  <span class="skill-chip">Automation</span>
+                  <span class="skill-chip">APIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-item reveal" style="--reveal-delay:260ms;">
+            <div class="experience-row">
+              <div class="experience-logo-slot">
+                <img class="experience-logo-img" src="assets/experience_section/ghcet_logo.png" alt="G H Patel College of Engineering & Technology logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                <div class="experience-logo-placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">Research Intern — G H Patel College of Engineering & Technology</div>
+                  <div class="experience-meta">May 2025 – Jun 2025 · Anand, Gujarat, India · Hybrid</div>
+                </div>
+                <div class="experience-desc">
+                  Data scraping and machine learning under mentorship of Dr. Priyang Bhatt.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Research</span>
+                  <span class="skill-chip">Data Analysis</span>
+                  <span class="skill-chip">Problem Solving</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="experience-item reveal" style="--reveal-delay:340ms;">
+            <div class="experience-row">
+              <div class="experience-logo-slot">
+                <img class="experience-logo-img" src="assets/experience_section/arthyantra_logo.png" alt="Arthyantra logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                <div class="experience-logo-placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">Video Editor — Arthyantra</div>
+                  <div class="experience-meta">Sep 2024 – Mar 2025 · Anand, Gujarat, India · Hybrid</div>
+                </div>
+                <div class="experience-desc">
+                  Produced and edited video content to support club initiatives.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Videography</span>
+                  <span class="skill-chip">Editing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="experience-item reveal" style="--reveal-delay:380ms;">
+            <div class="experience-row">
+              <div class="experience-logo-slot">
+                <img class="experience-logo-img" src="assets/experience_section/cp_logo.png" alt="CP Squad logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                <div class="experience-logo-placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="experience-content">
+                <div class="experience-header">
+                  <div class="experience-role">Co Lead — CP Squad</div>
+                  <div class="experience-meta">Apr 2024 – Mar 2025 · Anand, Gujarat, India · Hybrid</div>
+                </div>
+                <div class="experience-desc">
+                  Helped organize department-level coding events and foster a collaborative problem-solving community.
+                </div>
+                <div class="experience-skills">
+                  <span class="skill-chip">Event Ops</span>
+                  <span class="skill-chip">Leadership</span>
+                  <span class="skill-chip">Community</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const isOpen = sidebar.classList.contains('open');
+        
+        if (isOpen) {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('show');
+          document.body.classList.remove('no-scroll');
+        } else {
+          sidebar.classList.add('open');
+          overlay.classList.add('show');
+          document.body.classList.add('no-scroll');
+        }
+      }
+      
+      function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').classList.remove('show');
+        document.body.classList.remove('no-scroll');
+      }
+    </script>
+</body>
+</html>
