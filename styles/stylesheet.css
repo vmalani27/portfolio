@@ -649,6 +649,7 @@ img {
   display: flex;
   gap: 0.8rem;
   margin-top: 1rem;
+  flex-wrap: wrap;
 }
 .contact-actions .main-btn {
   margin: 0;
