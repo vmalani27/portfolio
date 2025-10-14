@@ -1,0 +1,10 @@
+# Ignore LaTeX build files in resume folders
+assets/portfolios/fsd/*
+!assets/portfolios/fsd/*.pdf
+!assets/portfolios/fsd/*.tex
+assets/portfolios/iot/*
+!assets/portfolios/iot/*.pdf
+!assets/portfolios/iot/*.tex
+assets/portfolios/ml/*
+!assets/portfolios/ml/*.pdf
+!assets/portfolios/ml/*.tex
