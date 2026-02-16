@@ -1,0 +1,177 @@
+\documentclass[10pt, letterpaper]{article}
+\usepackage[
+    ignoreheadfoot,
+    top=1.3 cm,
+    bottom=1.3 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=0.7 cm
+]{geometry}
+\usepackage{titlesec,tabularx,array,xcolor,enumitem,amsmath,hyperref,eso-pic,calc,bookmark,lastpage,changepage,paracol,ifthen,needspace,iftex}
+
+\definecolor{primaryColor}{RGB}{0,79,144}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Vansh Malani — Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.2 cm}{0.12 cm}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[topsep=0.06 cm, parsep=0.06 cm, partopsep=0pt, itemsep=0pt, leftmargin=0.4 cm + 10pt]
+}{
+    \end{itemize}
+}
+\newenvironment{onecolentry}{\begin{adjustwidth}{0.2 cm}{0.2 cm}}{\end{adjustwidth}}
+\newenvironment{twocolentry}[2][]{%
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{%
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+\newenvironment{header}{\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}}{\par\kern\topsep}
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(\LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},\LenToUnit{\paperheight-1.0 cm}){%
+        \vtop{{\null}\makebox[0pt][c]{\small\color{gray}\textit{Updated in February 2026}}}}%
+  }%
+}
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{#2}}
+
+\begin{document}
+\placelastupdatedtext
+
+% === Header ===
+\begin{header}
+    \textbf{\fontsize{24 pt}{24 pt}\selectfont Vansh Malani}
+    \vspace{0.2 cm}
+    \normalsize
+    \mbox{Anand, Gujarat}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{mailto:vanshmalani27@gmail.com}{vanshmalani27@gmail.com}}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/vanshmalani275/}{LinkedIn: vmalani27}}%
+    \kern 0.25 cm%
+    \mbox{\hrefWithoutArrow{https://github.com/vmalani27}{GitHub: vmalani27}}%
+    \kern 0.25 cm%
+    \mbox{+91 9023046891}%
+\end{header}
+
+\vspace{0.08 cm}
+
+% === Summary ===
+\section{Summary}
+\begin{onecolentry}
+6th semester CS student with AWS and RHCSA certifications. Built production backend systems using FastAPI, PostgreSQL, and Docker. Experience deploying APIs in industrial environment through IIT-D collaboration. Seeking Cloud/DevOps trainee role.
+\end{onecolentry}
+
+\vspace{0.08 cm}
+
+% === Education ===
+\section{Education}
+\begin{twocolentry}{\textit{2023 – 2027} \quad | \quad \textbf{CGPA: 8.48/10.0}}
+\textbf{Charotar University of Science and Technology (CHARUSAT)} \\
+\textit{B.Tech in Computer Science and Engineering}
+\end{twocolentry}
+
+\vspace{0.08 cm}
+
+% === Certifications ===
+\section{Certifications}
+\begin{twocolentry}{\textit{\href{https://rhtapps.redhat.com/verify?certId=260-010-442}{Verify}}}
+\textbf{Red Hat Certified System Administrator (RHCSA, EX200)} \hfill \textit{Jan 2026–Jan 2029}
+\end{twocolentry}
+
+\vspace{0.04 cm}
+
+\begin{twocolentry}{\textit{\href{https://cp.certmetrics.com/amazon/en/public/verify/credential/d44fab155a39472cbc726b357c2d31cc}{Verify}}}
+\textbf{AWS Certified Cloud Practitioner (CLF-C02)} \hfill \textit{Feb 2026–Feb 2029}
+\end{twocolentry}
+
+\vspace{0.08 cm}
+
+% === Experience ===
+\section{Experience}
+
+\begin{twocolentry}{\textit{Jun – Sep 2025}}
+\textbf{Smart Manufacturing Intern — BVM Engineering College (IIT-D FSM-AIA)}
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item Deployed FastAPI backend for industrial measurement system in IIT Delhi FSM collaboration (Govt of India's SAMARTH Udyog).
+    \item Engineered real-time data pipeline from USB HID devices with session management and PostgreSQL storage.
+    \item Built REST APIs for measurement logging, authentication, and calibration workflows.
+    \item Stack: Python, FastAPI, PostgreSQL, Flutter, Linux.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.06 cm}
+
+\begin{twocolentry}{\textit{May – Jun 2025}}
+\textbf{Research Intern — G H Patel College of Engineering \& Technology}
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item Built Python web scraper extracting 50K+ property listings with 98\% accuracy for market analysis.
+    \item Implemented anti-bot evasion reducing IP ban rate by 85\%.
+    \item Stack: Python, Selenium, Pandas, Linux.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.08 cm}
+
+% === Projects ===
+\section{Projects}
+
+\begin{twocolentry}{\textit{\href{https://github.com/vmalani27/semester-group-project}{code}}}
+\textbf{Uni-Dash — ML-Powered Academic Email Management System}
+\end{twocolentry}
+\begin{onecolentry}
+\begin{highlights}
+    \item Built ML classifier achieving 87\% accuracy on 1000+ emails using Random Forest with TF-IDF across 5 categories.
+    \item Architected FastAPI backend processing 500+ daily emails via Gmail API, reducing triage time by 60\%.
+    \item Engineered notification pipeline with PostgreSQL, Firebase Auth, and LLM (Ollama) for summarization.
+    \item Containerized with Docker for Linux deployment.
+    \item Stack: Python, scikit-learn, FastAPI, PostgreSQL, Firebase, Docker, Gmail API, React.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.08 cm}
+
+% === Technical Skills ===
+\section{Technical Skills}
+\begin{onecolentry}
+\textbf{Languages:} Python, SQL, Bash\\
+\textbf{Backend \& APIs:} FastAPI, REST APIs, OAuth2/JWT, Firebase Auth, Gmail API\\
+\textbf{Databases:} PostgreSQL, MySQL, SQLite\\
+\textbf{DevOps \& Cloud:} Docker, Linux (RHEL 9), AWS (EC2, S3, Lambda, IAM), Git\\
+\textbf{ML \& Data:} scikit-learn, TF-IDF, Random Forest, Pandas, NumPy, LLM Integration (Ollama)
+\end{onecolentry}
+
+\end{document}
